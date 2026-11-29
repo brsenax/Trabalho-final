@@ -63,7 +63,11 @@ export interface ChamadoDetalhado {
   data_abertura: Date;
   prazo: Date;
   usuarioId: number;
+  setorId: number;
+  cateoriaId: number;
+  tecnicoId: number | null;
   setor: string;
   categoria: string;
   solicitante: string;
+  tecnico: string | null;
 }

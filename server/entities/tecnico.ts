@@ -9,3 +9,10 @@ export class Tecnico {
     this.cpf = cpf;
   }
 }
+
+/** Técnico como as telas o enxergam (para escolher o responsável por um chamado). */
+export interface TecnicoListado {
+  id: number;
+  nome: string;
+  telefone: string | null;
+}

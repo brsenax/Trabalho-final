@@ -1,8 +1,10 @@
 import { listarMeusChamados, obterMeuResumo } from "../clients/chamadoApi";
-import { mostrarErro, tabelaChamados } from "./helpers";
+import { ativarAcoesChamado } from "./acoesChamado";
+import { htmlAviso, mostrarErro, tabelaChamados, type Aviso } from "./helpers";
 
-export async function renderVisaoGeral(pagina: HTMLElement): Promise<void> {
-  pagina.innerHTML = `<p>Carregando...</p>`;
+// `aviso` é a mensagem de sucesso/erro da última ação (editar/excluir), mostrada no topo.
+export async function renderVisaoGeral(pagina: HTMLElement, aviso?: Aviso): Promise<void> {
+  if (!aviso) pagina.innerHTML = `<p>Carregando...</p>`;
 
   try {
     const [resumo, chamados] = await Promise.all([obterMeuResumo(), listarMeusChamados()]);
@@ -11,6 +13,7 @@ export async function renderVisaoGeral(pagina: HTMLElement): Promise<void> {
     pagina.innerHTML = `
       <h1>Visão geral</h1>
       <p class="descricao">Acompanhe as suas solicitações de manutenção.</p>
+      ${htmlAviso(aviso)}
 
       <section class="cards">
         <article class="card"><p class="card-titulo">Total de chamados</p><p class="card-numero">${resumo.total}</p><p class="card-detalhe">Solicitações registradas</p></article>
@@ -19,7 +22,9 @@ export async function renderVisaoGeral(pagina: HTMLElement): Promise<void> {
       </section>
 
       <h2 class="secao-titulo">Chamados recentes</h2>
-      ${tabelaChamados(recentes)}`;
+      ${tabelaChamados(recentes, false, true)}`;
+
+    ativarAcoesChamado(pagina, recentes, (novoAviso) => renderVisaoGeral(pagina, novoAviso));
   } catch (erro) {
     mostrarErro(pagina, erro);
   }

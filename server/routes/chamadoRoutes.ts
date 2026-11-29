@@ -13,9 +13,13 @@ export function criarChamadoRoutes(
   router.get("/meus", controller.listarMeus);
   router.get("/meus/resumo", controller.resumoMeus);
   router.post("/", controller.criar);
+  router.put("/:id", controller.atualizar);    // só o dono, e só se estiver Aberto
+  router.delete("/:id", controller.excluir);   // idem
 
   router.get("/", exigirAdmin, controller.listarTodos);
   router.get("/resumo", exigirAdmin, controller.resumoGeral);
+  router.patch("/:id/tecnico", exigirAdmin, controller.atribuirTecnico);
+  router.patch("/:id/status", exigirAdmin, controller.alterarStatus);
 
   return router;
 }

@@ -1,10 +1,11 @@
 import { listarTodosChamados, obterResumoGeral } from "../clients/chamadoApi";
-import { mostrarErro, tabelaChamados } from "./helpers";
+import { ativarAcoesAdmin } from "./acoesAdmin";
+import { htmlAviso, mostrarErro, tabelaChamados, type Aviso } from "./helpers";
 
 const GRADE = 'style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));"';
 
-export async function renderAdminDashboard(pagina: HTMLElement): Promise<void> {
-  pagina.innerHTML = `<p>Carregando...</p>`;
+export async function renderAdminDashboard(pagina: HTMLElement, aviso?: Aviso): Promise<void> {
+  if (!aviso) pagina.innerHTML = `<p>Carregando...</p>`;
 
   try {
     const [r, chamados] = await Promise.all([obterResumoGeral(), listarTodosChamados()]);
@@ -13,6 +14,7 @@ export async function renderAdminDashboard(pagina: HTMLElement): Promise<void> {
     pagina.innerHTML = `
       <h1>Dashboard</h1>
       <p class="descricao">Todos os chamados abertos no sistema e a situação de cada um.</p>
+      ${htmlAviso(aviso)}
 
       <section class="cards" ${GRADE}>
         <article class="card"><p class="card-titulo">Total de chamados</p><p class="card-numero">${r.total}</p><p class="card-detalhe">Solicitações registradas</p></article>
@@ -30,7 +32,9 @@ export async function renderAdminDashboard(pagina: HTMLElement): Promise<void> {
       </section>
 
       <h2 class="secao-titulo">Todos os chamados</h2>
-      ${tabelaChamados(maisRecentesPrimeiro, true)}`;
+      ${tabelaChamados(maisRecentesPrimeiro, true, false, true)}`;
+
+    ativarAcoesAdmin(pagina, maisRecentesPrimeiro, (novoAviso) => renderAdminDashboard(pagina, novoAviso));
   } catch (erro) {
     mostrarErro(pagina, erro);
   }

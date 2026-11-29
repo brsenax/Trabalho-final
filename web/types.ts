@@ -31,9 +31,19 @@ export interface Chamado {
   data_abertura: string; // ISO 8601
   prazo: string;         // ISO 8601
   usuarioId: number;
+  setorId: number;
+  categoriaId: number;
+  tecnicoId: number | null;
   setor: string;         // nome do setor
   categoria: string;     // nome da categoria
   solicitante: string;   // nome de quem abriu
+  tecnico: string | null; // nome do técnico responsável (null = sem técnico ainda)
+}
+
+export interface Tecnico {
+  id: number;
+  nome: string;
+  telefone: string | null;
 }
 
 export interface OpcaoLista {
