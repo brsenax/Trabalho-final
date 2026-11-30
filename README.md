@@ -15,13 +15,12 @@ Tema 6 - Central de chamadas e manuntenção
 MODELO CONCEITUAL:
 
 
-
 <img width="475" height="305" alt="image" src="https://github.com/user-attachments/assets/d7402ef0-e232-4222-b273-830245df8b85" />
 
 DIAGRAMA DE CLASSES:
 
+<img width="2720" height="2560" alt="diagrama_classes_modelo_usuario" src="https://github.com/user-attachments/assets/93569190-d392-4cb5-a89f-446b58e2adda" />
 
-<img width="100%" alt="Diagrama de Classes" src="https://raw.githubusercontent.com/daviprotasio16/Trabalho-final/refactor/services-repositories/diagrama_classes_modelo_usuario.svg" />
 
 MODELO LOGICO: 
 
