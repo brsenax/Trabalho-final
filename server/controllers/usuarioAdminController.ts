@@ -32,7 +32,7 @@ export class UsuarioAdminController {
 
   // Confere só o TIPO dos campos; as regras de negócio ficam no service.
   private lerCorpo(req: Request) {
-    const { nome, email, telefone, perfil, setorId, senha } = req.body ?? {};
+    const { nome, email, telefone, perfil, setorId, senha, cpf } = req.body ?? {};
 
     if (typeof nome !== "string" || typeof email !== "string" || typeof perfil !== "string") {
       throw new ErroDeValidacao("Nome, e-mail e perfil são obrigatórios.");
@@ -43,10 +43,13 @@ export class UsuarioAdminController {
     if (senha !== undefined && senha !== null && typeof senha !== "string") {
       throw new ErroDeValidacao("A senha deve ser um texto.");
     }
+    if (cpf !== undefined && cpf !== null && typeof cpf !== "string") {
+      throw new ErroDeValidacao("O CPF deve ser um texto.");
+    }
     if (setorId !== undefined && setorId !== null && !Number.isInteger(setorId)) {
       throw new ErroDeValidacao("Setor inválido.");
     }
 
-    return { nome, email, telefone: telefone ?? undefined, perfil, setorId: setorId ?? null, senha: senha ?? undefined };
+    return { nome, email, telefone: telefone ?? undefined, perfil, setorId: setorId ?? null, senha: senha ?? undefined, cpf: cpf ?? undefined };
   }
 }

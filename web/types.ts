@@ -2,7 +2,7 @@
 // Os valores de Prioridade e StatusChamado são os mesmos ENUMs do banco.
 export type Prioridade = "BAIXA" | "MEDIA" | "ALTA" | "URGENTE";
 export type StatusChamado = "ABERTO" | "EM_ATENDIMENTO" | "AGUARDANDO_PECA" | "CONCLUIDO";
-export type Perfil = "admin" | "usuario";
+export type Perfil = "admin" | "usuario" | "tecnico";
 
 export interface Usuario {
   id_user: number;
@@ -20,6 +20,7 @@ export interface UsuarioGerenciado {
   telefone: string;
   perfil: Perfil;
   setorId: number | null;
+  cpf: string | null;
 }
 
 export interface Chamado {

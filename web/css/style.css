@@ -476,6 +476,36 @@ body:has(.login-container) {
 }
 
 /* ==========================================
+   Busca e filtros (tela de usuários)
+   ========================================== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 16px;
+  margin-bottom: 8px;
+}
+
+.filtros .form-group {
+  margin-bottom: 12px;
+  min-width: 170px;
+}
+
+.filtros .filtro-busca {
+  flex: 1 1 280px;
+}
+
+.filtros-resumo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-height: 46px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* ==========================================
    Janela de edição de chamado (<dialog>)
    ========================================== */
 .dialogo {

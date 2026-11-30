@@ -7,7 +7,8 @@ export interface DadosUsuario {
   telefone: string;
   perfil: Perfil;
   setorId: number | null;
-  senha?: string; // na edição, vazio = mantém a senha atual
+  senha?: string;
+  cpf?: string; // na edição, vazio = mantém a senha atual
 }
 
 export const listarUsuarios = () => requisicao<UsuarioGerenciado[]>("/admin/usuarios");

@@ -11,6 +11,7 @@ export interface UsuarioGerenciado {
   telefone: string;
   perfil: Perfil;
   setorId: number | null;
+  cpf: string | null; //preenchido só para tecnicos
 }
 
 export interface DadosUsuario {
@@ -20,6 +21,7 @@ export interface DadosUsuario {
   perfil: string;
   setorId?: number | null;
   senha?: string;
+  cpf?: string; //obrigatorio quando o perfil é tecnico
 }
 
 const SENHA_MINIMA = 6;
@@ -42,6 +44,7 @@ export class UsuarioService {
     this.validarSenha(dados.senha);
 
     const usuario = new User(0, limpos.nome, limpos.telefone, limpos.email, dados.senha, limpos.perfil, limpos.setorId);
+    usuario.cpf = limpos.cpf;
     return this.paraPublico(await this.usuarioRepository.criar(usuario));
   }
 
@@ -60,6 +63,7 @@ export class UsuarioService {
     usuario.telefone = limpos.telefone;
     usuario.perfil = limpos.perfil;
     usuario.setorId = limpos.setorId;
+    usuario.cpf = limpos.cpf;
     if (dados.senha) {
       this.validarSenha(dados.senha);
       usuario.senha = dados.senha;
@@ -96,7 +100,14 @@ export class UsuarioService {
       throw new ErroDeValidacao("Setor inválido.");
     }
 
-    return { nome, email, telefone, setorId, perfil: dados.perfil as Perfil };
+        // O CPF só vale para técnicos (aceita "123.456.789-01" e guarda só os 11 dígitos).
+    const cpfLimpo = (dados.cpf ?? "").replace(/\D/g, "");
+    if (dados.perfil === "tecnico" && cpfLimpo.length !== 11) {
+      throw new ErroDeValidacao("O CPF do técnico deve ter 11 dígitos.");
+    }
+    const cpf = dados.perfil === "tecnico" ? cpfLimpo : null;
+
+    return { nome, email, telefone, setorId, cpf, perfil: dados.perfil as Perfil };
   }
 
   private validarSenha(senha: string): void {
@@ -106,6 +117,6 @@ export class UsuarioService {
   }
 
   private paraPublico(u: User): UsuarioGerenciado {
-    return { id_user: u.id_user, nome: u.nome, email: u.email, telefone: u.telefone, perfil: u.perfil, setorId: u.setorId };
+    return { id_user: u.id_user, nome: u.nome, email: u.email, telefone: u.telefone, perfil: u.perfil, setorId: u.setorId, cpf: u.cpf };
   }
 }

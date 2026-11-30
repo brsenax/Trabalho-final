@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import type { User, Perfil } from "../entities/user.js";
 import type { UsuarioRepository } from "../repositories/usuarioRepository.js";
-import { ErroDeValidacao, ErroNaoAutorizado, ErroNaoEncontrado } from "../errors.js";
+import { ErroDeValidacao, ErroNaoAutorizado, ErroNaoEncontrado, ErroProibido } from "../errors.js";
 import { JWT_EXPIRA_EM, JWT_SECRET } from "../config.js";
 
 /** Usuário sem a senha: é o único formato que sai da API. */
@@ -21,6 +21,10 @@ export class AuthService {
     if (!usuario || !usuario.validarSenha(senha)) {
       throw new ErroNaoAutorizado("Usuário ou senha inválidos.");
     }
+    if (usuario.ehTecnico()) {
+      // Técnico existe só para ser atribuído a chamados; ele ainda não tem telas no sistema.
+      throw new ErroProibido("O acesso de técnicos ao sistema ainda não está disponível.");
+    }
 
     const token = jwt.sign({ sub: String(usuario.id_user) }, JWT_SECRET, {
       expiresIn: JWT_EXPIRA_EM,
@@ -35,8 +39,8 @@ export class AuthService {
       const payload = jwt.verify(token, JWT_SECRET);
       const id = Number(typeof payload === "string" ? NaN : payload.sub);
       const usuario = Number.isInteger(id) ? await this.usuarioRepository.buscarPorId(id) : undefined;
-      if (!usuario) {
-        throw new Error("usuário do token não existe");
+      if (!usuario || usuario.ehTecnico()) {
+        throw new Error("usuário do token não existe ou não tem acesso");
       }
       return { id: usuario.id_user, perfil: usuario.perfil };
     } catch {

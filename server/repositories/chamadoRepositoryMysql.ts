@@ -14,7 +14,7 @@ const SELECT_DETALHADO = `
          s.nome AS setor, cat.nome AS categoria, u.nome AS solicitante, t.nome AS tecnico
   FROM Chamado c
   JOIN Setor s      ON s.id   = c.id_setor
-  JOIN Categoria cat ON cat.id = c.id_categoria
+  JOIN Categoria cat ON cat.id = c.id_categoria 
   JOIN Usuario u    ON u.id   = c.id_usuario
   LEFT JOIN Tecnico t ON t.id = c.id_tecnico`;   // LEFT: chamado novo ainda não tem técnico
 
