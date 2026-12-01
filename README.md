@@ -22,7 +22,7 @@ MODELO CONCEITUAL:
 DIAGRAMA DE CLASSES:
 
 
-<img width="1430" height="772" alt="image" src="https://github.com/user-attachments/assets/37007703-f131-4d7a-8b68-46eb5be7997a" />
+[<img width="1430" height="772" alt="image" src="https://github.com/user-attachments/assets/37007703-f131-4d7a-8b68-46eb5be7997a" />](https://lucid.app/lucidchart/a0d2f2f3-fb7a-4594-877d-8457e70a20a7/edit?viewport_loc=-553%2C-1187%2C7166%2C5950%2Cp1&invitationId=inv_a5514eb7-27a3-4182-9a43-5dcfb4af54bd)
 
 MODELO LOGICO: 
 
