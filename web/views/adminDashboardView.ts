@@ -1,11 +1,21 @@
 import { listarTodosChamados, obterResumoGeral } from "../clients/chamadoApi";
 import { ativarAcoesAdmin } from "./acoesAdmin";
+import {
+  ativarFiltros, atualizarResumo, barraFiltrosChamados, filtrarChamados, filtroAtivo, filtroVazio, limparFiltro,
+  MENSAGEM_SEM_RESULTADO,
+} from "./filtrosChamados";
 import { htmlAviso, mostrarErro, tabelaChamados, type Aviso } from "./helpers";
 
 const GRADE = 'style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));"';
 
+// Fica fora da função para sobreviver ao redesenho que acontece depois de gerenciar um chamado.
+const filtro = filtroVazio();
+
 export async function renderAdminDashboard(pagina: HTMLElement, aviso?: Aviso): Promise<void> {
-  if (!aviso) pagina.innerHTML = `<p>Carregando...</p>`;
+  if (!aviso) {
+    limparFiltro(filtro); // ao entrar na tela os filtros começam limpos; depois de uma ação, continuam
+    pagina.innerHTML = `<p>Carregando...</p>`;
+  }
 
   try {
     const [r, chamados] = await Promise.all([obterResumoGeral(), listarTodosChamados()]);
@@ -32,9 +42,20 @@ export async function renderAdminDashboard(pagina: HTMLElement, aviso?: Aviso): 
       </section>
 
       <h2 class="secao-titulo">Todos os chamados</h2>
-      ${tabelaChamados(maisRecentesPrimeiro, true, false, true)}`;
+      ${barraFiltrosChamados(maisRecentesPrimeiro, filtro)}
+      <div id="lista-chamados"></div>`;
 
+    // Redesenha só a lista: assim o campo de busca não perde o foco enquanto se digita.
+    const desenharLista = () => {
+      const visiveis = filtrarChamados(maisRecentesPrimeiro, filtro);
+      pagina.querySelector("#lista-chamados")!.innerHTML =
+        tabelaChamados(visiveis, true, false, true, filtroAtivo(filtro) ? MENSAGEM_SEM_RESULTADO : undefined);
+      atualizarResumo(pagina, maisRecentesPrimeiro.length, visiveis.length, filtro);
+    };
+
+    ativarFiltros(pagina, filtro, desenharLista);
     ativarAcoesAdmin(pagina, maisRecentesPrimeiro, (novoAviso) => renderAdminDashboard(pagina, novoAviso));
+    desenharLista();
   } catch (erro) {
     mostrarErro(pagina, erro);
   }

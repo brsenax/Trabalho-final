@@ -520,3 +520,85 @@ body:has(.login-container) {
 .dialogo::backdrop {
   background: rgba(15, 23, 42, 0.55);
 }
+
+/* ==========================================
+   Busca e filtros (tela de usuários)
+   ========================================== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 16px;
+  margin-bottom: 8px;
+}
+
+.filtros .form-group {
+  margin-bottom: 12px;
+  min-width: 170px;
+}
+
+.filtros .filtro-busca {
+  flex: 1 1 280px;
+}
+
+.filtros-resumo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-height: 46px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   Relatório do administrador
+   ========================================== */
+.barra {
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra > span {
+  display: block;
+  height: 100%;
+  background-color: #2563eb;
+}
+
+#conteudo-relatorio .secao-titulo {
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+  min-height: 46px;
+}
+
+.atalhos .btn-secundario {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+/* Ao imprimir: some o menu e os controles, e a página deixa de ter altura fixa (senão sai só a 1ª folha). */
+@media print {
+  .sidebar, .topo, .nao-imprimir { display: none !important; }
+  .layout { display: block; width: auto; height: auto; }
+  .conteudo { display: block; overflow: visible; }
+  body { background: #ffffff; }
+  .pagina { padding: 0; }
+  .tabela-rolagem { overflow: visible; }
+  .tabela tr, .card { break-inside: avoid; }
+  .secao-titulo { break-after: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

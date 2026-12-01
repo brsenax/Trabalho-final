@@ -1,9 +1,6 @@
 import type { Usuario } from "../types";
 import { esc } from "./helpers";
-
-export type Tela =
-  | "visao-geral" | "meus-chamados" | "abrir-chamado" | "relatorios"   // usuário comum
-  | "admin-dashboard" | "admin-usuarios";                               // administrador
+import { CAMINHOS, type Tela } from "../rotas";                             // administrador
 
 interface ItemMenu { tela: Tela; texto: string }
 
@@ -17,6 +14,7 @@ const MENU_USUARIO: ItemMenu[] = [
 const MENU_ADMIN: ItemMenu[] = [
   { tela: "admin-dashboard", texto: "Dashboard" },
   { tela: "admin-usuarios", texto: "Usuários" },
+  { tela: "admin-relatorios", texto: "Relatórios" },
 ];
 
 export const menuDo = (usuario: Usuario): ItemMenu[] =>
@@ -40,7 +38,7 @@ export function montarLayout(
         <div class="marca"><span class="marca-icone">M</span> Manutenção</div>
         <p class="menu-titulo">${admin ? "Administração" : "Menu principal"}</p>
         <nav class="menu">
-          ${menuDo(usuario).map((m) => `<a href="#" data-tela="${m.tela}" class="${m.tela === ativa ? "ativo" : ""}">${m.texto}</a>`).join("")}
+          ${menuDo(usuario).map((m) => `<a href="${CAMINHOS[m.tela]}" data-tela="${m.tela}" class="${m.tela === ativa ? "ativo" : ""}">${m.texto}</a>`).join("")}
         </nav>
       </aside>
       <section class="conteudo">

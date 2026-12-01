@@ -15,7 +15,7 @@ export function ativarAcoesAdmin(
   chamados: Chamado[],
   aoMudar: (aviso: Aviso) => void | Promise<void>
 ): void {
-  pagina.querySelector(".tabela tbody")?.addEventListener("click", async (e) => {
+  pagina.querySelector("#lista-chamados, .tabela tbody")?.addEventListener("click", async (e) => {
     const botao = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-acao='gerenciar']");
     const chamado = chamados.find((c) => c.id === Number(botao?.dataset.id));
     if (!botao || !chamado) return;

@@ -16,7 +16,7 @@ export function ativarAcoesChamado(
   aoMudar: (aviso: Aviso) => void | Promise<void>
 ): void {
   // Um único ouvinte para todos os botões da tabela (event delegation).
-  pagina.querySelector(".tabela tbody")?.addEventListener("click", (e) => {
+  pagina.querySelector("#lista-chamados, .tabela tbody")?.addEventListener("click", (e) => {
     const botao = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-acao]");
     const chamado = chamados.find((c) => c.id === Number(botao?.dataset.id));
     if (!botao || !chamado) return;

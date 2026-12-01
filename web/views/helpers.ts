@@ -39,11 +39,12 @@ export function tabelaChamados(
   chamados: Chamado[],
   mostrarSolicitante = false,
   comAcoes = false,       // Editar/Excluir (dono do chamado)
-  acoesAdmin = false      // Gerenciar (administrador)
+  acoesAdmin = false,      // Gerenciar (administrador)
+  mensagemVazia = "Nenhum chamado cadastrado ainda."
 ): string {
   const colunas = 8 + (mostrarSolicitante ? 1 : 0) + (comAcoes || acoesAdmin ? 1 : 0);
   const linhas = chamados.length === 0
-    ? `<tr><td colspan="${colunas}" style="text-align:center;color:#64748b;padding:20px;">Nenhum chamado cadastrado ainda.</td></tr>`
+    ? `<tr><td colspan="${colunas}" style="text-align:center;color:#64748b;padding:20px;">${mensagemVazia}</td></tr>`
     : chamados.map((c) => `
         <tr>
           <td>${numeroChamado(c.id)}</td>
