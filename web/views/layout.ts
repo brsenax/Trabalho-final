@@ -35,7 +35,14 @@ export function montarLayout(
   app.innerHTML = `
     <div class="layout">
       <aside class="sidebar">
-        <div class="marca"><span class="marca-icone">M</span> Manutenção</div>
+        <div class="marca">
+  <img
+    class="marca-icone"
+    src="/logo-chamados.png"
+    alt="Logo do sistema de chamados"
+  />
+  Manutenção
+</div>
         <p class="menu-titulo">${admin ? "Administração" : "Menu principal"}</p>
         <nav class="menu">
           ${menuDo(usuario).map((m) => `<a href="${CAMINHOS[m.tela]}" data-tela="${m.tela}" class="${m.tela === ativa ? "ativo" : ""}">${m.texto}</a>`).join("")}

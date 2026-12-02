@@ -5,7 +5,11 @@ export function renderLogin(app: HTMLElement, aoLogar: () => void): void {
   app.innerHTML = `
     <div class="login-container">
       <div class="login-card">
-        <div class="logo-box">M</div>
+        <img
+  class="logo-login"
+  src="/logo-chamados.png"
+  alt="Logo do sistema de chamados"
+/>
         <h1 id="titulo-card">Bem-vindo</h1>
         <p id="subtitulo-card">Entre no sistema de chamados de manutenção.</p>
 
