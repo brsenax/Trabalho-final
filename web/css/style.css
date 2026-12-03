@@ -1,0 +1,786 @@
+/* ==========================================
+   1. RESET BÁSICO E GERAL
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* Links globais */
+a {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================
+   2. TELA DE LOGIN E RECUPERAÇÃO DE SENHA
+   ========================================== */
+/* Centraliza apenas quando a tela de login estiver ativa */
+body:has(.login-container) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.login-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-box {
+  width: 48px;
+  height: 48px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.login-card h1 {
+  font-size: 1.5rem;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.login-card p {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+  background-color: #f8fafc;
+}
+
+.form-group input:focus,
+.form-group select:focus
+.form-group textarea:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 8px;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+#mensagem-feedback {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ==========================================
+   3. DASHBOARD / PAINEL DE CONTROLE
+   ========================================== */
+.layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background-color: #f1f5f9;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: #0f172a;
+  color: #94a3b8;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 32px;
+}
+
+.marca-icone {
+  background-color: #2563eb;
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.menu-titulo {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+  color: #64748b;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.menu a:hover, .menu a.ativo {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.topo {
+  background-color: #ffffff;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.topo strong {
+  color: #0f172a;
+  font-size: 1.1rem;
+}
+
+.topo div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.usuario {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.sair {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.sair:hover {
+  background-color: #dc2626;
+}
+
+.pagina {
+  padding: 32px;
+}
+
+.pagina h1 {
+  font-size: 1.75rem;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.descricao {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.card-titulo {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.card-numero {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.card-detalhe {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.secao-titulo {
+  font-size: 1.25rem;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+/* Envolve a tabela: se faltar largura, rola na horizontal em vez de cortar colunas */
+.tabela-rolagem {
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.tabela th, .tabela td {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.tabela th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabela tr:not(:last-child) td {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tabela td {
+  color: #334155;
+}
+
+.status {
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.form-group textarea {
+  font-family: inherit;
+  resize: vertical;
+}
+
+/* ==========================================
+   CRUD de usuários (tela do administrador)
+   ========================================== */
+.barra-acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn-novo {
+  width: auto;
+  padding: 10px 18px;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.btn-secundario {
+  padding: 10px 18px;
+  background-color: #e2e8f0;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  background-color: #cbd5e1;
+}
+
+.form-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.form-botoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.form-botoes .btn-primary {
+  width: auto;
+  margin-top: 0;
+  padding: 10px 22px;
+}
+
+.acoes-linha {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-tabela {
+  padding: 5px 12px;
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-tabela:hover {
+  background-color: #f1f5f9;
+}
+
+.btn-tabela.perigo {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.btn-tabela.perigo:hover {
+  background-color: #fef2f2;
+}
+
+.btn-tabela:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aviso {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.aviso.ok {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.aviso.erro {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 700px) {
+  .form-linha {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   Busca e filtros (tela de usuários)
+   ========================================== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 16px;
+  margin-bottom: 8px;
+}
+
+.filtros .form-group {
+  margin-bottom: 12px;
+  min-width: 170px;
+}
+
+.filtros .filtro-busca {
+  flex: 1 1 280px;
+}
+
+.filtros-resumo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-height: 46px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   Janela de edição de chamado (<dialog>)
+   ========================================== */
+.dialogo {
+  margin: auto;
+  border: none;
+  border-radius: 16px;
+  padding: 28px;
+  width: min(560px, 92vw);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+}
+
+.dialogo::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+/* ==========================================
+   Busca e filtros (tela de usuários)
+   ========================================== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 16px;
+  margin-bottom: 8px;
+}
+
+.filtros .form-group {
+  margin-bottom: 12px;
+  min-width: 170px;
+}
+
+.filtros .filtro-busca {
+  flex: 1 1 280px;
+}
+
+.filtros-resumo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-height: 46px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   Relatório do administrador
+   ========================================== */
+.barra {
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra > span {
+  display: block;
+  height: 100%;
+  background-color: #2563eb;
+}
+
+#conteudo-relatorio .secao-titulo {
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+  min-height: 46px;
+}
+
+.atalhos .btn-secundario {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+/* Ao imprimir: some o menu e os controles, e a página deixa de ter altura fixa (senão sai só a 1ª folha). */
+@media print {
+  .sidebar, .topo, .nao-imprimir { display: none !important; }
+  .layout { display: block; width: auto; height: auto; }
+  .conteudo { display: block; overflow: visible; }
+  body { background: #ffffff; }
+  .pagina { padding: 0; }
+  .tabela-rolagem { overflow: visible; }
+  .tabela tr, .card { break-inside: avoid; }
+  .secao-titulo { break-after: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ==========================================
+   LOGO DO SISTEMA
+   ========================================== */
+
+/* Logo da tela de login */
+.logo-login {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  display: block;
+  object-fit: contain;
+  background: #ffffff;
+  margin-bottom: 22px;
+}
+
+/* Logo do menu lateral */
+.marca-icone {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: block;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 2px;
+  border-radius: 9px;
+}
+
+/* ==========================================
+   IDENTIDADE MANUTECH (marca, login, topo e cards)
+   ========================================== */
+
+/* --- Marca no menu lateral --- */
+.marca {
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.marca-nome {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.marca-nome span {
+  color: #60a5fa;
+}
+
+.marca-sub {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu a.ativo {
+  box-shadow: inset 3px 0 0 #3b82f6;
+}
+
+/* --- Tela de login --- */
+body:has(.login-container) {
+  background: linear-gradient(135deg, #eff6ff 0%, #f1f5f9 55%, #e0e7ff 100%);
+}
+
+.login-card {
+  border-top: 4px solid #2563eb;
+  box-shadow: 0 20px 40px -12px rgba(30, 64, 175, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.login-marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.login-marca .logo-login {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 0;
+}
+
+.login-marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.login-marca-nome {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.login-marca-nome span {
+  color: #2563eb;
+}
+
+.login-marca-sub {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --- Topo: avatar e perfil do usuário --- */
+.topo .topo-usuario {
+  gap: 12px;
+}
+
+.topo .usuario-info {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.papel {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.papel-admin   { background-color: #ede9fe; color: #6d28d9; }
+.papel-tecnico { background-color: #dcfce7; color: #15803d; }
+.papel-usuario { background-color: #dbeafe; color: #1d4ed8; }
+
+/* --- Cards do dashboard: faixa colorida na lateral --- */
+.card {
+  border-left: 4px solid #cbd5e1;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.12);
+  transform: translateY(-1px);
+}
+
+.card-total      { border-left-color: #64748b; }
+.card-aberto     { border-left-color: #3b82f6; }
+.card-atendimento{ border-left-color: #f59e0b; }
+.card-peca       { border-left-color: #8b5cf6; }
+.card-concluido  { border-left-color: #22c55e; }
+.card-urgente    { border-left-color: #ef4444; }
+.card-alta       { border-left-color: #f97316; }
+.card-media      { border-left-color: #3b82f6; }
+.card-baixa      { border-left-color: #94a3b8; }
+
+@media print {
+  .card { transform: none; box-shadow: none; }
+}
