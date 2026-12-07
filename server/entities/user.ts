@@ -21,10 +21,6 @@ export class User {
         this.setorId = setorId;
     }
 
-    validarSenha(senhaInformada: string) : boolean {
-        return this.senha === senhaInformada;
-    }
-
     ehAdmin(): boolean {
         return this.perfil === "admin";
     }

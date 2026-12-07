@@ -2,6 +2,7 @@ import { PERFIS, User, type Perfil } from "../entities/user.js";
 import type { UsuarioRepository } from "../repositories/usuarioRepository.js";
 import type { SetorRepository } from "../repositories/setorRepository.js";
 import { ErroDeValidacao, ErroNaoEncontrado } from "../errors.js";
+import { hashSenha, SENHA_MAXIMA, SENHA_MINIMA } from "./passwordService.js";
 
 /** Usuário como a API devolve: sem a senha. */
 export interface UsuarioGerenciado {
@@ -24,7 +25,6 @@ export interface DadosUsuario {
   cpf?: string; //obrigatorio quando o perfil é tecnico
 }
 
-const SENHA_MINIMA = 6;
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** CRUD de usuários, usado pelo administrador. */
@@ -43,7 +43,8 @@ export class UsuarioService {
     if (!dados.senha) throw new ErroDeValidacao("A senha é obrigatória para um novo usuário.");
     this.validarSenha(dados.senha);
 
-    const usuario = new User(0, limpos.nome, limpos.telefone, limpos.email, dados.senha, limpos.perfil, limpos.setorId);
+    const senhaHash = await hashSenha(dados.senha);
+    const usuario = new User(0, limpos.nome, limpos.telefone, limpos.email, senhaHash, limpos.perfil, limpos.setorId);
     usuario.cpf = limpos.cpf;
     return this.paraPublico(await this.usuarioRepository.criar(usuario));
   }
@@ -66,7 +67,7 @@ export class UsuarioService {
     usuario.cpf = limpos.cpf;
     if (dados.senha) {
       this.validarSenha(dados.senha);
-      usuario.senha = dados.senha;
+      usuario.senha = await hashSenha(dados.senha);
     }
 
     await this.usuarioRepository.atualizar(usuario);
@@ -113,6 +114,9 @@ export class UsuarioService {
   private validarSenha(senha: string): void {
     if (senha.length < SENHA_MINIMA) {
       throw new ErroDeValidacao(`A senha deve ter pelo menos ${SENHA_MINIMA} caracteres.`);
+    }
+    if (senha.length > SENHA_MAXIMA) {
+      throw new ErroDeValidacao(`A senha deve ter no máximo ${SENHA_MAXIMA} caracteres.`);
     }
   }
 
