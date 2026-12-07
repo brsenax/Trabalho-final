@@ -10,7 +10,6 @@ function fingerprintSenha(senha: string | undefined): string {
   return createHash("sha256").update(senha ?? "").digest("hex");
 }
 
-/** Usuário sem a senha: é o único formato que sai da API. */
 export type UsuarioPublico = Pick<User, "id_user" | "nome" | "telefone" | "email" | "perfil">;
 
 export interface SessaoAutenticada {
