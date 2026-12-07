@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import type { User, Perfil } from "../entities/user.js";
 import type { UsuarioRepository } from "../repositories/usuarioRepository.js";
-import { ErroDeValidacao, ErroNaoAutorizado, ErroNaoEncontrado, ErroProibido } from "../errors.js";
+import { ErroDeValidacao, ErroNaoAutorizado, ErroProibido } from "../errors.js";
 import { JWT_EXPIRA_EM, JWT_SECRET } from "../config.js";
 import { hashSenha, SENHA_MAXIMA, verificarSenha } from "./passwordService.js";
 import { createHash } from "node:crypto";
@@ -68,14 +68,6 @@ export class AuthService {
     } catch {
       throw new ErroNaoAutorizado("Sessão inválida ou expirada.");
     }
-  }
-
-  async redefinirSenha(email: string, novaSenha: string): Promise<void> {
-    if (!novaSenha) throw new ErroDeValidacao("A nova senha é obrigatória.");
-    const usuario = await this.usuarioRepository.buscarPorEmail(email.trim());
-    if (!usuario) throw new ErroNaoEncontrado("Usuário não encontrado com este e-mail.");
-    usuario.senha = novaSenha;
-    await this.usuarioRepository.atualizar(usuario);
   }
 
   private paraPublico(u: User): UsuarioPublico {

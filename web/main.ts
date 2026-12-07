@@ -1,4 +1,6 @@
-import { limparSessao, obterSessao } from "./sessao";
+import { limparSessao, obterSessao, salvarSessao } from "./sessao";
+import { ApiError } from "./clients/http";
+import { logout, obterSessaoAtual } from "./clients/usuarioApi";
 import { renderLogin } from "./views/loginView";
 import { montarLayout, menuDo, telaInicialDo } from "./views/layout";
 import { CAMINHOS, TITULOS, telaDoCaminho, type Tela } from "./rotas";
@@ -39,19 +41,37 @@ function irPara(tela: Tela, usuario: Usuario, substituir = false): void {
 }
 
 function sair(): void {
-  limparSessao();
-  history.replaceState(null, "", "/login");
-  iniciar();
+  void logout().then(() => {
+    limparSessao();
+    history.replaceState(null, "", "/login");
+    iniciar();
+  }).catch((erro: unknown) => {
+    window.alert(erro instanceof Error ? erro.message : "Não foi possível encerrar a sessão.");
+  });
 }
 
 // Ponto único de decisão: olha quem está logado e qual é o endereço, e escolhe o que mostrar.
-function iniciar(): void {
+let inicializacaoAtual = 0;
+async function iniciar(): Promise<void> {
+  const inicializacao = ++inicializacaoAtual;
   let sessao = obterSessao();
 
-  // Sessão salva por uma versão antiga (sem perfil) não serve mais: pede login de novo.
-  if (sessao && !sessao.usuario.perfil) {
-    limparSessao();
-    sessao = null;
+  if (!sessao) {
+    try {
+      const atual = await obterSessaoAtual();
+      if (inicializacao !== inicializacaoAtual) return;
+      salvarSessao({ usuario: atual.usuario });
+      sessao = obterSessao();
+    } catch (erro) {
+      if (inicializacao !== inicializacaoAtual) return;
+      limparSessao();
+      if (!(erro instanceof ApiError && erro.status === 401)) {
+        console.error(erro);
+        document.title = "Entrar | Sistema de Chamados";
+        renderLogin(app, () => { void iniciar(); }, "Não foi possível validar a sessão. Tente novamente.");
+        return;
+      }
+    }
   }
 
   const pedida = telaDoCaminho(location.pathname);
@@ -60,7 +80,7 @@ function iniciar(): void {
     // Deslogado: mostra o login. Se o endereço era de uma tela válida, mantém para voltar a ela depois do login.
     if (!pedida) history.replaceState(null, "", "/login");
     document.title = "Entrar | Sistema de Chamados";
-    renderLogin(app, iniciar);
+    renderLogin(app, () => { void iniciar(); });
     return;
   }
 
@@ -73,4 +93,4 @@ function iniciar(): void {
 // Botões Voltar/Avançar do navegador: redesenha conforme o endereço.
 window.addEventListener("popstate", iniciar);
 
-iniciar();
+void iniciar();

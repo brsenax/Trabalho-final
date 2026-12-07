@@ -1,26 +1,19 @@
 import type { Usuario } from "./types";
 
-// Guarda APENAS a sessão de login (token + dados do usuário). Chamados nunca ficam aqui.
-const CHAVE = "sessao";
-
 export interface Sessao {
-  token: string;
   usuario: Usuario;
 }
 
+let sessaoAtual: Sessao | null = null;
+
 export function obterSessao(): Sessao | null {
-  try {
-    const bruto = localStorage.getItem(CHAVE);
-    return bruto ? (JSON.parse(bruto) as Sessao) : null;
-  } catch {
-    return null;
-  }
+  return sessaoAtual;
 }
 
 export function salvarSessao(sessao: Sessao): void {
-  localStorage.setItem(CHAVE, JSON.stringify(sessao));
+  sessaoAtual = sessao;
 }
 
 export function limparSessao(): void {
-  localStorage.removeItem(CHAVE);
+  sessaoAtual = null;
 }

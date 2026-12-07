@@ -35,7 +35,7 @@ O projeto foi reorganizado em duas partes independentes: **server** (API Express
 ```
 server/
   entities/       objetos do domínio (User, Chamado, ...) e suas regras próprias
-  repositories/   guardam e buscam entidades (interface + implementação em memória)
+  repositories/   guardam e buscam entidades (interface + implementação MySQL)
   services/       regras de negócio e validações; recebem repositories pelo construtor
   controllers/    leem a requisição HTTP e chamam o service
   routes/         ligam URL -> controller
@@ -50,11 +50,11 @@ web/
 
 Fluxo de uma requisição:
 
-`Route -> Controller -> Service -> Repository (interface) -> memória`
+`Route -> Controller -> Service -> Repository (interface) -> MySQL`
 
-Regra de ouro: **a web nunca importa repository, service nem entity do servidor.** Todo dado de chamado nasce e é guardado no back; o navegador guarda apenas o token de login.
+Regra de ouro: **a web nunca importa repository, service nem entity do servidor.** O JWT de sessão fica em cookie `HttpOnly`; os dados de usuário ficam em memória no navegador.
 
-Para trocar a memória por MySQL, crie `ChamadoRepositoryMysql implements ChamadoRepository` e troque a linha correspondente em `server/app.ts`. Services e controllers não mudam.
+O backend usa MySQL. As senhas são armazenadas com scrypt; dados legados em texto puro podem ser migrados com o script abaixo.
 
 ## Como rodar
 
@@ -63,10 +63,20 @@ npm install
 npm run server   # API em http://localhost:3000
 npm start        # front em http://localhost:5173 (o Vite repassa /api para a porta 3000)
 npm run check    # typecheck do server e do web
+npm test         # testes das rotinas de senha
 ```
 
 Usuários de teste (senha `123`): `admin@ifal.edu.br` (administrador) e `aluno@ifal.edu.br` (usuário comum).
-Defina `JWT_SECRET` no ambiente em produção.
+Copie `.env.example` para `.env`, gere `JWT_SECRET` com `openssl rand -base64 48` e configure SMTP para habilitar recuperação por e-mail. Em produção, ajuste também `APP_URL` e `CORS_ORIGINS` para as origens reais.
+
+Execute uma vez a migração de tokens de recuperação e, em seguida, migre as senhas legadas:
+
+```
+mysql -u USUARIO_MYSQL -p NOME_DO_BANCO < server/database/migrations/001_password_reset_tokens.sql
+npx tsx server/scripts/migrarSenhas.ts
+```
+
+O JWT é enviado somente em cookie `HttpOnly`, `SameSite=Lax` e `Secure` em produção. A interface mantém os dados de usuário apenas em memória; alterações autenticadas incluem o token CSRF em cabeçalho.
 
 ## Perfis de usuário
 
@@ -83,12 +93,15 @@ A tela **Usuários** é um placeholder: o CRUD será feito depois da integraçã
 
 | Método | Rota | Quem acessa | Descrição |
 |---|---|---|---|
-| POST | `/api/usuarios/login` | todos | devolve `token` + `usuario` (com `perfil`) |
-| POST | `/api/usuarios/recuperar-senha` | todos | redefine a senha |
+| POST | `/api/usuarios/login` | todos | cria cookies de sessão e devolve `usuario` |
+| GET | `/api/usuarios/sessao` | logado | valida a sessão e devolve o usuário atual |
+| POST | `/api/usuarios/logout` | todos | encerra a sessão e limpa os cookies |
+| POST | `/api/usuarios/recuperar-senha` | todos | solicita link de redefinição por e-mail |
+| POST | `/api/usuarios/redefinir-senha` | todos | redefine a senha com token de uso único |
 | GET | `/api/chamados/meus` | logado | chamados do usuário logado |
 | GET | `/api/chamados/meus/resumo` | logado | totais dos chamados do usuário logado |
 | POST | `/api/chamados` | logado | cria chamado (`descricao`, `setor`, `prioridade?`) |
 | GET | `/api/chamados` | **admin** | todos os chamados, com `solicitante` |
 | GET | `/api/chamados/resumo` | **admin** | totais gerais por status e prioridade |
 
-**Importante:** os dados ainda ficam em memória no servidor: sobrevivem a recarregar a página, mas são perdidos ao reiniciar o servidor.
+**Importante:** os dados ficam no MySQL e persistem após reiniciar o servidor.
